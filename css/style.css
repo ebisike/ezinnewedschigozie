@@ -762,6 +762,80 @@ img { max-width: 100%; }
 }
 .video-close:hover { background-color: rgba(255,255,255,.3); }
 
+/* ---- Event program (PDF) ---- */
+.section-gold-dark {
+  background: linear-gradient(180deg, rgba(201,164,77,.10), rgba(201,164,77,0) 70%), var(--black-2);
+  border-top: 1px solid var(--gold-faint);
+  border-bottom: 1px solid var(--gold-faint);
+}
+.section-gold-dark .section-sub { color: rgba(243,235,221,.75); }
+.program-actions {
+  display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center;
+}
+.program-actions i { margin-right: .45rem; }
+
+.program-modal-dialog { max-width: min(860px, 94vw); }
+.program-modal-content {
+  background: transparent; border: none; border-radius: 16px; padding: 0;
+}
+.program-modal-body {
+  padding: 0; background: #1c1c1c; border: 1px solid var(--gold-faint);
+  border-radius: 16px; overflow: hidden;
+  display: flex; flex-direction: column;
+  height: min(85vh, 900px);
+  height: min(85dvh, 900px);
+  position: relative;
+}
+.program-pages {
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: #262626;
+  padding: 14px 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.program-pages canvas {
+  display: block; width: 100%; max-width: 760px; height: auto;
+  background: #fff; border-radius: 4px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.55);
+}
+.program-loading {
+  color: var(--gold-soft); text-align: center;
+  padding: 3.5rem 1rem;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+}
+.program-loading .spinner-border { color: var(--gold); width: 2.4rem; height: 2.4rem; }
+.program-fallback {
+  margin: 0; padding: .7rem 1rem; text-align: center;
+  font-size: .85rem; color: var(--gold-soft);
+  border-top: 1px solid var(--gold-faint);
+  flex-shrink: 0;
+}
+.program-fallback a { color: var(--gold-hover); text-decoration: none; }
+.program-fallback a:hover { text-decoration: underline; }
+
+/* Close button floats over the PDF panel */
+.program-close {
+  position: absolute; top: 10px; right: 10px; z-index: 1060;
+  background-color: rgba(0,0,0,.55); border-color: rgba(255,255,255,.35);
+}
+
+/* Phones: let the program take the full screen so the PDF gets room */
+@media (max-width: 767.98px) {
+  .program-modal-dialog {
+    max-width: 100vw; width: 100vw; margin: 0;
+  }
+  .program-modal-content {
+    min-height: 100%; height: 100%; border-radius: 0;
+    display: flex; flex-direction: column;
+  }
+  .program-modal-body {
+    flex: 1 1 auto; height: auto; min-height: 0;
+    border: none; border-radius: 0;
+  }
+  .program-pages { padding: 52px 8px 10px; }
+  .program-fallback { font-size: .8rem; padding: .6rem .75rem; }
+}
+
 /* ---- Toast ---- */
 #rsvpToast { background: var(--gold); color: var(--ink-gold); border-radius: 14px; }
 #rsvpToast .toast-body { font-weight: 700; }

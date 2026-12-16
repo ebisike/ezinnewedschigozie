@@ -386,6 +386,104 @@
     videoModalEl.addEventListener("hide.bs.modal", stopVideo);
   }
 
+  /* ---------- Program (PDF) modal — rendered with PDF.js ---------- */
+  var programViewBtn = document.getElementById("programViewBtn");
+  var programModalEl = document.getElementById("programModal");
+  var programPages = document.getElementById("programPages");
+  var programLoading = document.getElementById("programLoading");
+
+  var PROGRAM_URL = "assets/Order-of-Nuptial-Services.pdf";
+  var programStarted = false;
+
+  if (programViewBtn && programModalEl && programPages) {
+    var programModalInstance =
+      window.bootstrap && bootstrap.Modal
+        ? bootstrap.Modal.getOrCreateInstance(programModalEl)
+        : null;
+
+    function programFallback() {
+      // PDF.js unavailable or failed — fall back to a plain iframe embed.
+      if (programLoading) programLoading.hidden = true;
+      var frame = document.createElement("iframe");
+      frame.src = PROGRAM_URL;
+      frame.title = "Order of Nuptial Services";
+      frame.style.cssText =
+        "width:100%;height:100%;flex:1 1 auto;border:0;display:block;";
+      programPages.appendChild(frame);
+    }
+
+    function renderProgramPage(pdf, num) {
+      return pdf.getPage(num).then(function (page) {
+        var base = page.getViewport({ scale: 1 });
+        var fit = programPages.clientWidth / base.width;
+        if (!fit || fit < 0.2) fit = window.innerWidth / base.width;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var viewport = page.getViewport({ scale: fit * dpr });
+
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        canvas.setAttribute("aria-label", "Program page " + num);
+
+        return page
+          .render({
+            canvasContext: canvas.getContext("2d"),
+            viewport: viewport,
+          }).promise.then(function () {
+            programPages.appendChild(canvas);
+          });
+      });
+    }
+
+    function renderProgram() {
+      if (programStarted) return;
+      programStarted = true;
+
+      if (!window.pdfjsLib) {
+        programFallback();
+        return;
+      }
+
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+
+      window.pdfjsLib
+        .getDocument(PROGRAM_URL)
+        .promise.then(function (pdf) {
+          var chain = Promise.resolve();
+          for (var i = 1; i <= pdf.numPages; i++) {
+            (function (num) {
+              chain = chain.then(function () {
+                return renderProgramPage(pdf, num);
+              });
+            })(i);
+          }
+          return chain;
+        })
+        .then(function () {
+          if (programLoading) programLoading.hidden = true;
+        })
+        .catch(function (err) {
+          console.error("Program PDF failed to render:", err);
+          if (!programPages.querySelector("iframe, canvas")) {
+            programPages.innerHTML = "";
+            programFallback();
+          }
+        });
+    }
+
+    programViewBtn.addEventListener("click", function () {
+      renderProgram();
+
+      if (programModalInstance) {
+        programModalInstance.show();
+      } else {
+        programModalEl.classList.add("show");
+        programModalEl.style.display = "block";
+      }
+    });
+  }
+
   /* ---------- Video row: arrows + mouse drag-to-swipe ---------- */
   var videoRow = document.querySelector(".video-grid");
   var videoPrev = document.querySelector(".video-arrow-prev");

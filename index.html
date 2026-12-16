@@ -44,6 +44,7 @@
         <a class="nav-link" href="#invitation">Invitation</a>
         <a class="nav-link" href="#story">Story</a>
         <a class="nav-link d-none d-sm-inline" href="#gallery">Gallery</a>
+        <a class="nav-link d-none d-md-inline" href="#program">Program</a>
         <a class="nav-link" href="#gifts">Gifts</a>
         <a class="nav-link d-none d-sm-inline" href="#wishes">Wishes</a>
         <a class="nav-link" href="#rsvp">RSVP</a>
@@ -234,6 +235,34 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 01B — EVENT PROGRAM (PDF) ============ -->
+      <section id="program" class="section section-gold-dark">
+        <div class="section-inner">
+          <div class="section-head reveal" data-reveal>
+            <p class="eyebrow">Order of Service</p>
+            <h2 class="section-title">The Wedding <em>Program</em></h2>
+            <p class="section-sub">
+              Browse the full Order of Nuptial Services — view it right here on
+              the website, or download a copy to keep on your phone.
+            </p>
+          </div>
+
+          <div class="program-actions reveal" data-reveal>
+            <button class="btn-gold" id="programViewBtn" type="button">
+              <i class="bi bi-book-fill"></i> View Program
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <a
+              class="btn-outline"
+              href="assets/Order-of-Nuptial-Services.pdf"
+              download="Ezichi2026-Order-of-Nuptial-Services.pdf"
+            >
+              <i class="bi bi-download"></i> Download PDF
+            </a>
           </div>
         </div>
       </section>
@@ -1203,6 +1232,48 @@
       </div>
     </div>
 
+    <!-- Program (PDF) modal -->
+    <div
+      class="modal fade modal-fullscreen-sm-down"
+      id="programModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered program-modal-dialog">
+        <div class="modal-content program-modal-content">
+          <button
+            type="button"
+            class="btn-close video-close program-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+          <div class="modal-body program-modal-body">
+            <div class="program-pages" id="programPages">
+              <div class="program-loading" id="programLoading">
+                <div class="spinner-border" role="status" aria-hidden="true"></div>
+                <p>Loading the program…</p>
+              </div>
+            </div>
+            <p class="program-fallback">
+              Can't see the program?
+              <a
+                href="assets/Order-of-Nuptial-Services.pdf"
+                target="_blank"
+                rel="noopener"
+                >Open it here</a
+              >
+              or
+              <a
+                href="assets/Order-of-Nuptial-Services.pdf"
+                download="Ezichi2026-Order-of-Nuptial-Services.pdf"
+                >download the PDF</a
+              >.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Success toast -->
     <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
       <div
@@ -1234,6 +1305,9 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script src="js/firebase-config.js"></script>
+
+    <!-- PDF.js — renders the program PDF inside the modal -->
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 
     <script src="js/script.js"></script>
   </body>
